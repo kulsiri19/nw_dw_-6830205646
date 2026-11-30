@@ -6,7 +6,7 @@ sources:
     schema: raw
     tables:
     - name: suppliers
-    - name: customers
+    - name: customer
     - name: employees
     - name: shippers
       description: ผู้จำหน่ายสินค้า
