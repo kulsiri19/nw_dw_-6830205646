@@ -15,5 +15,7 @@ python scripts/data_extract.py
 python scripts/query.py "DESCRIBE raw.xxx" # ไม่ต้องมี .sql
 python scripts/query.py "SELECT table_name, table_type FROM information_schema.tables WHERE table_schema = 'main_staging' ORDER BY table_name" # เช็ค tables
 
+dbt run --select stg_xxxx
+
 print('Hello World')
 ```
