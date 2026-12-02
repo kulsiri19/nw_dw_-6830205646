@@ -7,3 +7,10 @@ models:
         data_tests: [unique, not_null]
       - name: customer_id
         data_tests: [unique, not_null]
+
+  - name: dim_employee
+    columns:
+      - name: employee_key
+        data_tests: [unique, not_null]
+      - name: employee_id
+        data_tests: [unique, not_null]
