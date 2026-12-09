@@ -16,34 +16,34 @@ DB_PATH = ROOT / "northwind_dw.duckdb"
 
 # คีย์ที่ต้องไม่ซ้ำและไม่ว่าง (ดูเกณฑ์ทั้งหมดใน CRITERIA.md)
 UNIQUE_KEYS = [
-    ("staging.stg_customers", "customer_id"),
-    ("staging.stg_employees", "employee_id"),
-    ("staging.stg_suppliers", "supplier_id"),
-    ("staging.stg_products", "product_id"),
-    ("staging.stg_shippers", "shipper_id"),
-    ("staging.stg_orders", "order_id"),
-    ("staging.stg_order_details", "order_detail_id"),
-    ("staging.stg_legacy_orders", "order_id"),
-    ("staging.stg_legacy_order_details", "order_detail_id"),
-    ("warehouse.dim_customer", "customer_key"),
-    ("warehouse.dim_customer", "customer_id"),
-    ("warehouse.dim_employee", "employee_key"),
-    ("warehouse.dim_employee", "employee_id"),
-    ("warehouse.dim_product", "product_key"),
-    ("warehouse.dim_product", "product_id"),
-    ("warehouse.dim_shipper", "shipper_key"),
-    ("warehouse.dim_date", "date_key"),
+    ("main_staging.stg_customers", "customer_id"),
+    ("main_staging.stg_employees", "employee_id"),
+    ("main_staging.stg_suppliers", "supplier_id"),
+    ("main_staging.stg_products", "product_id"),
+    ("main_staging.stg_shippers", "shipper_id"),
+    ("main_staging.stg_orders", "order_id"),
+    ("main_staging.stg_order_details", "order_detail_id"),
+    ("main_staging.stg_legacy_orders", "order_id"),
+    ("main_staging.stg_legacy_order_details", "order_detail_id"),
+    ("main_warehouse.dim_customer", "customer_key"),
+    ("main_warehouse.dim_customer", "customer_id"),
+    ("main_warehouse.dim_employee", "employee_key"),
+    ("main_warehouse.dim_employee", "employee_id"),
+    ("main_warehouse.dim_product", "product_key"),
+    ("main_warehouse.dim_product", "product_id"),
+    ("main_warehouse.dim_shipper", "shipper_key"),
+    ("main_warehouse.dim_date", "date_key"),
 ]
 
 # จำนวนแถวที่ควรได้เมื่อทำครบทุกขั้น
 EXPECTED = {
-    "staging.stg_customers": 29,
-    "warehouse.dim_customer": 29,
-    "warehouse.dim_employee": 9,
-    "warehouse.dim_product": 45,
-    "warehouse.dim_shipper": 4,
-    "warehouse.dim_date": 1461,
-    "warehouse.fact_sales": 2213,
+    "main_staging.stg_customers": 29,
+    "main_warehouse.dim_customer": 29,
+    "main_warehouse.dim_employee": 9,
+    "main_warehouse.dim_product": 45,
+    "main_warehouse.dim_shipper": 4,
+    "main_warehouse.dim_date": 1461,
+    "main_warehouse.fact_sales": 2213,
 }
 
 
