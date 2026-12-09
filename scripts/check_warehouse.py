@@ -28,6 +28,7 @@ UNIQUE_KEYS = [
     ("main_warehouse.dim_customer", "customer_key"),
     ("main_warehouse.dim_customer", "customer_id"),
     ("main_warehouse.dim_employee", "employee_key"),
+    ("main_warehouse.dim_employee", "employee_key"),
     ("main_warehouse.dim_employee", "employee_id"),
     ("main_warehouse.dim_product", "product_key"),
     ("main_warehouse.dim_product", "product_id"),
@@ -59,7 +60,7 @@ def main() -> None:
         """
         SELECT table_schema, table_name, table_type
         FROM information_schema.tables
-        WHERE table_schema IN ('raw', 'staging', 'warehouse')
+        WHERE table_schema IN ('raw', 'main_staging', 'main_warehouse')
         ORDER BY CASE table_schema WHEN 'raw' THEN 1 WHEN 'staging' THEN 2 ELSE 3 END,
                  table_name
         """
@@ -99,7 +100,7 @@ def main() -> None:
     src_current = scalar(con, f"SELECT {formula} FROM raw.order_details")
     src_legacy = scalar(con, f"SELECT {formula} FROM raw.legacy_order_details")
     src = src_current + src_legacy
-    dw = scalar(con, "SELECT SUM(net_amount) FROM warehouse.fact_sales")
+    dw = scalar(con, "SELECT SUM(net_amount) FROM main_warehouse.fact_sales")
     print(f"  raw.order_details          {src_current:>14,.2f}")
     print(f"  raw.legacy_order_details   {src_legacy:>14,.2f}")
     print(f"  รวม 2 ระบบ                  {src:>14,.2f}")
@@ -109,7 +110,7 @@ def main() -> None:
     print("\n4) คีย์ใน fact_sales ที่ว่าง (ควรเป็น 0 ทุกคอลัมน์)")
     keys = ["order_date_key", "customer_key", "employee_key", "product_key", "shipper_key"]
     for k in keys:
-        n = scalar(con, f"SELECT COUNT(*) FROM warehouse.fact_sales WHERE {k} IS NULL")
+        n = scalar(con, f"SELECT COUNT(*) FROM main_warehouse.fact_sales WHERE {k} IS NULL")
         print(f"  {k:<20} {n}")
 
     con.close()
