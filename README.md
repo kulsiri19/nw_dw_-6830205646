@@ -23,5 +23,6 @@ dbt run
 dbt run --select stg_xxxx
 dbt test
 
+streamlit run app2.py # เปิด app
 print('Hello World')
 ```
